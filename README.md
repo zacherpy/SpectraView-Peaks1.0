@@ -1,2 +1,2 @@
 # SpectraView-Peaks1.0
-A user-friendly Python app for spectral analysis of spa data, peak detection, and direct export of publication-ready figures in journal-specific formats.
+SpectraPeak Studio is a user-friendly spectral analysis tool that enables researchers to load SPA/SGA files, inspect and customize spectra interactively, detect peaks automatically, calculate centroids, and export high-quality figures directly in formats suitable for major scientific journals.
