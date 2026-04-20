@@ -1,0 +1,260 @@
+SPECTRAPEAK STUDIO
+Requirements and Short Tutorial
+
+========================================
+1. OVERVIEW
+========================================
+
+This program is a Tkinter-based spectrum reader for SPA and SGA files.
+It allows the user to:
+
+- Open .spa and .sga spectral files
+- Visualize spectra interactively
+- Change plot language
+- Adjust the displayed spectral range
+- Detect peaks automatically
+- Calculate centroids for detected peaks
+- Exclude the instrumental band near 2359 cm^-1
+- Export spectra and peak tables as CSV
+- Export publication-ready figures
+- Copy figures to the clipboard on Windows
+
+========================================
+2. REQUIREMENTS
+========================================
+
+Required Python packages:
+
+- numpy
+- pandas
+- matplotlib
+- scipy
+
+Install them with:
+
+pip install numpy pandas matplotlib scipy
+
+Optional packages:
+
+- spectrochempy   -> required to read .spa files
+- pillow          -> required to copy figures to clipboard
+- pywin32         -> required to copy figures to clipboard on Windows
+
+Install optional packages with:
+
+pip install spectrochempy
+pip install pillow pywin32
+
+========================================
+3. HOW TO RUN
+========================================
+
+Run the script with:
+
+python your_script_name.py
+
+Replace "your_script_name.py" with the actual filename of your program.
+
+========================================
+4. SHORT TUTORIAL
+========================================
+
+Step 1. Open a spectrum
+-----------------------
+Click the "Open file" button and select a .spa or .sga file.
+
+After opening a file, the program displays:
+- File name
+- Number of points
+- Spectral range
+- Minimum intensity
+- Maximum intensity
+
+Step 2. Change the axis language
+--------------------------------
+Use the "Axis language" dropdown menu in the "Figure and label options" section.
+
+Available languages:
+- English
+- Español
+- Português
+- Italiano
+- Français
+
+This changes the x-axis label, y-axis label, peak label, and default title.
+
+Step 3. Adjust the plot range
+-----------------------------
+Use the xmin and xmax fields in the "Plot range" section.
+
+Then click:
+- "Apply range" to show only the selected spectral region
+- "Reset" to return to the full spectrum
+
+Step 4. Detect peaks
+--------------------
+In the "Automatic peak detection" section, set:
+- Prominence
+- Distance
+- Window
+
+Then click "Find peaks".
+
+The program will:
+- Mark detected maxima
+- Draw centroid lines
+- Label peak positions
+- Show the peak table below
+
+Step 5. Exclude the instrumental band
+-------------------------------------
+If needed, enable:
+
+"Exclude instrumental band ~2359 cm⁻¹"
+
+You can also adjust the tolerance value to widen or narrow the excluded region.
+
+Step 6. Export data and figures
+-------------------------------
+Available export options:
+
+- "Save CSV" -> exports the spectrum data
+- "Export peak table" -> exports the detected peak list
+- "Save figure" -> saves the plot as PNG, PDF, SVG, or TIFF
+- "Copy figure" -> copies the current figure to the clipboard (Windows only)
+
+========================================
+5. WHERE TO CHANGE THINGS IN THE CODE
+========================================
+
+A. Plot style
+-------------
+Edit the function:
+
+def apply_base_style():
+
+Here you can change:
+- Font family
+- Font size
+- Axis line width
+- Tick size
+- Figure DPI
+- Background color
+- PDF/SVG export settings
+
+B. Journal figure sizes
+-----------------------
+Edit the dictionary:
+
+JOURNAL_PRESETS = {...}
+
+This section defines figure sizes for:
+- ACS single
+- ACS double
+- Nature single
+- Nature double
+- Elsevier single
+- Elsevier double
+- Manual mode
+
+C. Axis labels and translations
+-------------------------------
+Edit the function:
+
+def get_axis_labels():
+
+Here you can modify:
+- X-axis label
+- Y-axis label
+- Peak label
+- Default title
+- Available languages
+
+D. File reading
+---------------
+Edit these functions:
+
+def read_spa(file_path):
+def read_sga_ascii(file_path):
+def load_spectrum(file_path):
+
+These control how the program reads input files.
+
+E. Peak detection
+-----------------
+Edit:
+
+def detect_peaks_with_centroids(df, prominence=0.01, distance=10, window=8, height=None):
+
+This is the main function for automatic peak finding.
+
+If you want to change the default sensitivity, modify:
+- prominence
+- distance
+- window
+
+F. Instrumental band exclusion
+------------------------------
+Edit:
+
+def remove_instrumental_peak_region(peaks_df, center=2359.0, tolerance=15.0):
+
+Change:
+- center -> to move the excluded band position
+- tolerance -> to make the exclusion region wider or narrower
+
+G. Plot appearance
+------------------
+Edit:
+
+def plot_spectrum(df, peaks_df=None, title="", xlim=None):
+
+This controls:
+- Spectrum line plotting
+- Peak markers
+- Centroid vertical lines
+- Peak labels
+- Legend
+- Axis inversion
+- Layout refresh
+
+H. Export formats
+-----------------
+Edit:
+
+def save_figure():
+
+This section controls:
+- Supported output formats
+- Export resolution
+- Adobe-compatible SVG/PDF behavior
+- Figure size during export
+
+I. Interface text and layout
+----------------------------
+Edit the GUI section near the bottom of the file, where Tkinter widgets are created.
+
+Examples:
+- Button names
+- Frame titles
+- Window title
+- Default values
+- Combobox options
+- Entry values
+
+========================================
+6. PRACTICAL NOTES
+========================================
+
+- If .spa files do not open, install spectrochempy.
+- If "Copy figure" does not work, install pillow and pywin32.
+- The plot refreshes automatically when the window is resized.
+- Manual export size works only when "Manual" is selected in the journal format menu.
+
+========================================
+7. SUGGESTED GITHUB DESCRIPTION
+========================================
+
+SpectraPeak Studio is an interactive Python application for reading SPA/SGA spectra,
+visualizing spectral data, detecting peaks automatically, and exporting publication-ready
+figures with multilingual labels and journal-style presets.
